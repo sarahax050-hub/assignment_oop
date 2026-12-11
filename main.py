@@ -18,7 +18,7 @@ class Shipment:
         self.__trackingCode = tracking_code                #private, read only
         self.set_description(description)                 #private, read and write(set is for validation)
         self.set_weight(weight)                           #private, read and write
-        self.__delivery_fee = delivery_fee                #public getter and private setter
+        self.__delivery_fee = (delivery_fee)                #public getter and private setter
         self.set_destination(destination)                #public, read and write
         self.set_delivery_address(delivery_address)       #private, read and write
 
@@ -197,13 +197,13 @@ class deliverycenter:
             if (self.__shipments[i] is not None and
                 self.__shipments[i].get_tracking_code() == tracking_code):
                 self.__shipments[i] = None
-            return True
+                return True
         return False
 
     #print all shipments:
     def print_all_shipments(self):
         print("\n" + "=" * 40)
-        print("Delivery Center :", self.center_name())
+        print("Delivery Center :", self.center_name)
         print("=" * 40)
 
         for i in range(20):
@@ -279,7 +279,7 @@ def main():
 
     if found is not None:
         print("\nShipment found:")
-        found.print_shipment()
+        found.PrintShipment()
     else:
         print("Shipment not found.")
 
